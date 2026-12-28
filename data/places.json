@@ -1,0 +1,411 @@
+[
+ {
+  "slug": "hwacheon-sancheoneo",
+  "name": "화천 산천어축제",
+  "aliases": [
+   "화천 산천어축제",
+   "산천어축제",
+   "얼음나라 화천"
+  ],
+  "kind": "축제",
+  "lat": 38.1062,
+  "lon": 127.706,
+  "addr": "강원 화천군"
+ },
+ {
+  "slug": "pyeongchang-songeo",
+  "name": "평창 송어축제",
+  "aliases": [
+   "평창 송어축제",
+   "평창송어축제"
+  ],
+  "kind": "축제",
+  "lat": 37.6345,
+  "lon": 128.556,
+  "addr": "강원 평창군 진부면"
+ },
+ {
+  "slug": "taebaeksan-nun",
+  "name": "태백산 눈축제",
+  "aliases": [
+   "태백산 눈축제",
+   "태백산눈축제"
+  ],
+  "kind": "축제",
+  "lat": 37.117,
+  "lon": 128.948,
+  "addr": "강원 태백시"
+ },
+ {
+  "slug": "daegwallyeong-nunkkot",
+  "name": "대관령 눈꽃축제",
+  "aliases": [
+   "대관령 눈꽃축제",
+   "대관령눈꽃축제"
+  ],
+  "kind": "축제",
+  "lat": 37.677,
+  "lon": 128.718,
+  "addr": "강원 평창군 대관령면"
+ },
+ {
+  "slug": "hongcheon-kkong",
+  "name": "홍천강 꽁꽁축제",
+  "aliases": [
+   "홍천강 꽁꽁축제",
+   "홍천강꽁꽁축제"
+  ],
+  "kind": "축제",
+  "lat": 37.687,
+  "lon": 127.881,
+  "addr": "강원 홍천군"
+ },
+ {
+  "slug": "pocheon-dongjanggun",
+  "name": "포천 백운계곡 동장군축제",
+  "aliases": [
+   "백운계곡 동장군",
+   "포천 백운계곡",
+   "동장군축제"
+  ],
+  "kind": "축제",
+  "lat": 38.07,
+  "lon": 127.403,
+  "addr": "경기 포천시 이동면"
+ },
+ {
+  "slug": "cheorwon-hantan",
+  "name": "철원 한탄강 얼음트레킹",
+  "aliases": [
+   "한탄강 얼음트레킹"
+  ],
+  "kind": "축제",
+  "lat": 38.19,
+  "lon": 127.289,
+  "addr": "강원 철원군"
+ },
+ {
+  "slug": "cheongyang-alps",
+  "name": "청양 칠갑산 얼음분수축제",
+  "aliases": [
+   "칠갑산 얼음분수",
+   "알프스마을"
+  ],
+  "kind": "축제",
+  "lat": 36.409,
+  "lon": 126.903,
+  "addr": "충남 청양군"
+ },
+ {
+  "slug": "bonghwa-buncheon",
+  "name": "봉화 분천 산타마을",
+  "aliases": [
+   "분천 산타마을",
+   "한겨울 분천"
+  ],
+  "kind": "축제",
+  "lat": 36.944,
+  "lon": 129.079,
+  "addr": "경북 봉화군"
+ },
+ {
+  "slug": "inje-bingeo",
+  "name": "인제 빙어축제",
+  "aliases": [
+   "인제 빙어축제"
+  ],
+  "kind": "축제",
+  "lat": 37.999,
+  "lon": 128.113,
+  "addr": "강원 인제군 남면"
+ },
+ {
+  "slug": "jecheon-winter",
+  "name": "제천 겨울왕국 페스티벌",
+  "aliases": [
+   "제천 겨울왕국"
+  ],
+  "kind": "축제",
+  "lat": 37.141,
+  "lon": 128.211,
+  "addr": "충북 제천시"
+ },
+ {
+  "slug": "yangpyeong-bingsongeo",
+  "name": "양평 빙송어축제",
+  "aliases": [
+   "양평 빙송어"
+  ],
+  "kind": "축제",
+  "lat": 37.508,
+  "lon": 127.637,
+  "addr": "경기 양평군"
+ },
+ {
+  "slug": "gwanghwamun",
+  "name": "서울 광화문광장",
+  "aliases": [
+   "광화문 마켓",
+   "광화문광장",
+   "서울라이트 광화문"
+  ],
+  "kind": "도시",
+  "lat": 37.5725,
+  "lon": 126.9769,
+  "addr": "서울 종로구"
+ },
+ {
+  "slug": "cheonggyecheon",
+  "name": "서울빛초롱축제(청계천)",
+  "aliases": [
+   "서울빛초롱축제",
+   "서울 빛초롱 축제",
+   "빛초롱"
+  ],
+  "kind": "도시",
+  "lat": 37.569,
+  "lon": 126.9785,
+  "addr": "서울 종로구"
+ },
+ {
+  "slug": "achimgoyo",
+  "name": "아침고요수목원",
+  "aliases": [
+   "아침고요수목원"
+  ],
+  "kind": "나들이",
+  "lat": 37.7436,
+  "lon": 127.3526,
+  "addr": "경기 가평군"
+ },
+ {
+  "slug": "namiseom",
+  "name": "남이섬",
+  "aliases": [
+   "남이섬"
+  ],
+  "kind": "나들이",
+  "lat": 37.7915,
+  "lon": 127.5255,
+  "addr": "강원 춘천시"
+ },
+ {
+  "slug": "hwadamsup",
+  "name": "화담숲",
+  "aliases": [
+   "화담숲"
+  ],
+  "kind": "나들이",
+  "lat": 37.34,
+  "lon": 127.288,
+  "addr": "경기 광주시"
+ },
+ {
+  "slug": "dumulmeori",
+  "name": "두물머리",
+  "aliases": [
+   "두물머리"
+  ],
+  "kind": "나들이",
+  "lat": 37.5327,
+  "lon": 127.3166,
+  "addr": "경기 양평군"
+ },
+ {
+  "slug": "seoulsup",
+  "name": "서울숲",
+  "aliases": [
+   "서울숲"
+  ],
+  "kind": "도시",
+  "lat": 37.5444,
+  "lon": 127.0374,
+  "addr": "서울 성동구"
+ },
+ {
+  "slug": "jeonju-hanok",
+  "name": "전주 한옥마을",
+  "aliases": [
+   "전주 한옥마을",
+   "전주한옥마을"
+  ],
+  "kind": "나들이",
+  "lat": 35.815,
+  "lon": 127.153,
+  "addr": "전북 전주시"
+ },
+ {
+  "slug": "bulguksa",
+  "name": "경주 불국사",
+  "aliases": [
+   "불국사"
+  ],
+  "kind": "나들이",
+  "lat": 35.79,
+  "lon": 129.332,
+  "addr": "경북 경주시"
+ },
+ {
+  "slug": "seoraksan",
+  "name": "설악산 소공원",
+  "aliases": [
+   "설악산"
+  ],
+  "kind": "산",
+  "lat": 38.1733,
+  "lon": 128.489,
+  "addr": "강원 속초시"
+ },
+ {
+  "slug": "hallasan-1100",
+  "name": "한라산 1100고지",
+  "aliases": [
+   "한라산"
+  ],
+  "kind": "산",
+  "lat": 33.358,
+  "lon": 126.463,
+  "addr": "제주 서귀포시"
+ },
+ {
+  "slug": "jirisan-seongsamjae",
+  "name": "지리산 성삼재",
+  "aliases": [
+   "지리산"
+  ],
+  "kind": "산",
+  "lat": 35.306,
+  "lon": 127.511,
+  "addr": "전남 구례군"
+ },
+ {
+  "slug": "odaesan-woljeongsa",
+  "name": "오대산 월정사",
+  "aliases": [
+   "오대산"
+  ],
+  "kind": "산",
+  "lat": 37.7317,
+  "lon": 128.593,
+  "addr": "강원 평창군"
+ },
+ {
+  "slug": "bukhansan",
+  "name": "북한산 입구",
+  "aliases": [
+   "북한산"
+  ],
+  "kind": "산",
+  "lat": 37.659,
+  "lon": 126.988,
+  "addr": "서울 강북구"
+ },
+ {
+  "slug": "deogyusan-muju",
+  "name": "무주 덕유산리조트",
+  "aliases": [
+   "덕유산 리조트",
+   "덕유산리조트",
+   "무주 덕유산",
+   "덕유산"
+  ],
+  "kind": "스키장",
+  "lat": 35.89,
+  "lon": 127.737,
+  "addr": "전북 무주군"
+ },
+ {
+  "slug": "gonjiam",
+  "name": "곤지암리조트",
+  "aliases": [
+   "곤지암리조트",
+   "곤지암 리조트",
+   "곤지암"
+  ],
+  "kind": "스키장",
+  "lat": 37.337,
+  "lon": 127.294,
+  "addr": "경기 광주시"
+ },
+ {
+  "slug": "vivaldi",
+  "name": "비발디파크",
+  "aliases": [
+   "비발디파크",
+   "비발디 파크"
+  ],
+  "kind": "스키장",
+  "lat": 37.645,
+  "lon": 127.682,
+  "addr": "강원 홍천군"
+ },
+ {
+  "slug": "high1",
+  "name": "하이원리조트",
+  "aliases": [
+   "하이원"
+  ],
+  "kind": "스키장",
+  "lat": 37.207,
+  "lon": 128.825,
+  "addr": "강원 정선군"
+ },
+ {
+  "slug": "elysian",
+  "name": "엘리시안 강촌",
+  "aliases": [
+   "엘리시안 강촌",
+   "엘리시안강촌"
+  ],
+  "kind": "스키장",
+  "lat": 37.817,
+  "lon": 127.588,
+  "addr": "강원 춘천시"
+ },
+ {
+  "slug": "phoenix",
+  "name": "휘닉스 평창",
+  "aliases": [
+   "휘닉스"
+  ],
+  "kind": "스키장",
+  "lat": 37.582,
+  "lon": 128.323,
+  "addr": "강원 평창군"
+ },
+ {
+  "slug": "yongpyong",
+  "name": "용평리조트",
+  "aliases": [
+   "용평"
+  ],
+  "kind": "스키장",
+  "lat": 37.643,
+  "lon": 128.68,
+  "addr": "강원 평창군"
+ },
+ {
+  "slug": "alpensia",
+  "name": "알펜시아",
+  "aliases": [
+   "알펜시아"
+  ],
+  "kind": "스키장",
+  "lat": 37.657,
+  "lon": 128.672,
+  "addr": "강원 평창군"
+ },
+ {
+  "slug": "jisan",
+  "name": "지산 포레스트 리조트",
+  "aliases": [
+   "지산 포레스트",
+   "지산포레스트",
+   "지산리조트"
+  ],
+  "kind": "스키장",
+  "lat": 37.217,
+  "lon": 127.345,
+  "addr": "경기 이천시"
+ }
+]

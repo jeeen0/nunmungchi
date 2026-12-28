@@ -1,0 +1,16 @@
+{
+  "name": "nunmungchi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI가 추천한 겨울 나들이 장소에서 눈사람이 뭉쳐지는 시간을 알려 주는 웹 서비스",
+  "scripts": {
+    "fetch:genrank": "node scripts/fetch-genrank.mjs",
+    "fetch:weather": "node scripts/fetch-weather.mjs",
+    "fetch:history": "node scripts/fetch-history.mjs",
+    "sample": "node scripts/sample.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

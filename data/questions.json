@@ -1,0 +1,32 @@
+{
+ "questions": [
+  {
+   "slug": "cultural-best-general-5",
+   "text": "겨울 축제 추천해 줘"
+  },
+  {
+   "slug": "sports-best-general-7",
+   "text": "국내 스키장 어디가 좋아?"
+  },
+  {
+   "slug": "places-best-general",
+   "text": "주말에 가볼 만한 곳 추천해 줘"
+  },
+  {
+   "slug": "travel-attractions-best-general",
+   "text": "국내 관광 명소 추천해 줘"
+  },
+  {
+   "slug": "travel-attractions-best-general-4",
+   "text": "데이트하기 좋은 명소 추천해 줘"
+  },
+  {
+   "slug": "attractions-families-ko",
+   "text": "가족이 가기 좋은 명소는?"
+  },
+  {
+   "slug": "mountains-hiking-ko",
+   "text": "등산하기 가장 좋은 산은 어디인가?"
+  }
+ ]
+}

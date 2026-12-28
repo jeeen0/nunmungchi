@@ -1,0 +1,59 @@
+name: 자료 받고 배포하기
+on:
+  schedule:
+    - cron: '10 21 * * *'   # 한국 시각 오전 6시 10분
+    - cron: '10 3 * * *'    # 낮 12시 10분
+    - cron: '10 9 * * *'    # 저녁 6시 10분
+  push:
+    branches: [main]
+    paths-ignore: ['data/forecast.json', 'data/genrank.json', 'data/history.json', '**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - name: GenRank.com 추천 받기 (새 주가 나왔을 때만)
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+        run: npm run fetch:genrank || echo "::warning::GenRank를 받지 못해 저장해 둔 자료를 씁니다"
+      - name: 날씨 예보 받기
+        run: npm run fetch:weather || echo "::warning::예보를 받지 못해 저장해 둔 자료를 씁니다"
+      - name: 지난 열 겨울 받기 (처음 한 번)
+        run: npm run fetch:history || echo "::warning::과거 날씨를 다 받지 못했습니다. 다음 차례에 이어서 받습니다"
+      - name: 받은 자료 저장
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          git diff --cached --quiet || { git commit -m '자료 갱신' && git pull --rebase && git push; }
+  # 저장소 변수 DEPLOY가 on일 때만 사이트를 올린다.
+  deploy:
+    needs: data
+    if: vars.DEPLOY == 'on'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          REQUIRE_REAL: '1'
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4
