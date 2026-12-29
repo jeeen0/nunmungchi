@@ -19,6 +19,7 @@ jobs:
   data:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs: { pages: '${{ steps.site.outputs.pages }}' }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -38,10 +39,14 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data
           git diff --cached --quiet || { git commit -m '자료 갱신' && git pull --rebase && git push; }
-  # 저장소 변수 DEPLOY가 on일 때만 사이트를 올린다.
+      - name: GitHub Pages가 켜져 있는지 보기
+        id: site
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: echo "pages=$(gh api "repos/$GITHUB_REPOSITORY" -q .has_pages)" >> "$GITHUB_OUTPUT"
+  # Pages가 켜져 있을 때만 사이트를 올린다.
   deploy:
     needs: data
-    if: vars.DEPLOY == 'on'
+    if: needs.data.outputs.pages == 'true'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
     steps:

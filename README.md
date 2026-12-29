@@ -44,7 +44,7 @@ npm run build           # dist/
 
 ## 배포
 
-`.github/workflows/site.yml`이 하루 세 번 날씨를 받고, 새 주가 나오면 GenRank 자료를 받아 GitHub Pages에 올립니다. API 키는 저장소의 Actions secret `GENRANK_API_KEY`에만 있습니다. 저장소 변수 `DEPLOY`가 `on`일 때만 사이트를 올리고, 시험용 자료로는 배포가 멈춥니다.
+`.github/workflows/site.yml`이 하루 세 번 날씨를 받고, 새 주가 나오면 GenRank 자료를 받아 GitHub Pages에 올립니다. API 키는 저장소의 Actions secret `GENRANK_API_KEY`에만 있습니다. 저장소 설정에서 GitHub Pages(Source: GitHub Actions)를 켜야 사이트가 올라가고, 시험용 자료로는 배포가 멈춥니다.
 
 ## 만든 방법
 
