@@ -1,4 +1,4 @@
-import { simulate, fromOpenMeteo, HOURLY, windows, STATES } from './model.js';
+import { simulate, fromOpenMeteo, HOURLY, MODELS, windows, STATES } from './model.js';
 import { unpack, outlook, verdict, nowLine, strip, sizeLine, SIZES, KIT, clock, dayName, span } from './view.js';
 
 const $ = (s) => document.querySelector(s);
@@ -31,7 +31,7 @@ function start() {
     const h = cur();
     $('#when').textContent = `${dayName(h.time.slice(0, 10), today())} ${clock(Number(h.time.slice(11, 13)))}의 눈: ${STATES[h.state].label}. ${nowLine(h)}`;
     $('#kit').replaceChildren(...KIT[h.state].map((t) => Object.assign(document.createElement('li'), { textContent: t })));
-    $('#size').textContent = sizeLine(size, h.depth);
+    $('#size').textContent = sizeLine(size, h);
     const w = target();
     $('#ics').hidden = !w;
     if (w) $('#ics').textContent = `${dayName(w.day, today())} ${clock(w.start)} 캘린더에 넣기`;
@@ -51,7 +51,7 @@ function start() {
   }
 
   $('#strip').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; picked = b.dataset.t; draw(); $(`[data-t="${picked}"]`)?.focus(); });
-  $('#sizes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; size = Number(b.value); for (const x of $('#sizes').children) x.setAttribute('aria-pressed', x === b); $('#size').textContent = sizeLine(size, cur().depth); });
+  $('#sizes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; size = Number(b.value); for (const x of $('#sizes').children) x.setAttribute('aria-pressed', x === b); $('#size').textContent = sizeLine(size, cur()); });
   $('#ics').addEventListener('click', () => {
     const w = target(); if (!w) return;
     const f = (h) => `${w.day.replaceAll('-', '')}T${String(h).padStart(2, '0')}0000`;
@@ -82,11 +82,11 @@ function start() {
   async function load(p) {
     $('#live').textContent = `${p.name} 날씨를 새로 받는 중이에요.`;
     const url = new URL('https://api.open-meteo.com/v1/forecast');
-    url.search = new URLSearchParams({ latitude: p.lat, longitude: p.lon, hourly: HOURLY, wind_speed_unit: 'ms', timezone: 'Asia/Seoul', past_days: '3', forecast_days: '7' });
+    url.search = new URLSearchParams({ latitude: p.lat, longitude: p.lon, hourly: HOURLY, wind_speed_unit: 'ms', timezone: 'Asia/Seoul', past_days: '3', forecast_days: '7', models: MODELS });
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(9000) });
       if (!res.ok) throw new Error(res.status);
-      const h = simulate(fromOpenMeteo(await res.json())).slice(72).map((r) => ({ ...r, depth: Math.round(r.depth) }));
+      const h = simulate(fromOpenMeteo(await res.json())).slice(72).map((r) => ({ ...r, depth: Math.round(r.depth), lo: Math.round(r.lo), hi: Math.round(r.hi) }));
       if (h.length < 24) throw new Error('short');
       hours = h; nowTime = seoulNow();
       $('#live').textContent = `방금 받은 예보로 계산했어요.`;

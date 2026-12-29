@@ -81,7 +81,7 @@ export function simulate(hours) {
     const ts = pct > 0.05 ? 0 : surfaceTemp(h, albedo);
     const icy = pct < 0.2 && peak > 3;
     const s = { time: h.time, t: h.t, depth: h.depth, water: Math.round(pct * 10) / 10, ts: Math.round(ts * 10) / 10, icy };
-    return { ...s, state: classify(s) };
+    return { ...s, lo: h.lo ?? h.depth, hi: h.hi ?? h.depth, state: classify(s) };
   });
 }
 
@@ -112,11 +112,22 @@ export function snowman(heightCm, depthCm) {
 }
 
 // Open-Meteo 응답을 위 형식으로 바꾼다. 풍속은 m/s로 요청한다.
+// 쌓인 눈은 예보 모형마다 크게 달라서 네 모형의 가운데 값을 쓰고, 가장 적은 값과 많은 값을 함께 남긴다.
+export const MODELS = 'best_match,ecmwf_ifs025,icon_seamless,gem_seamless';
+export function middle(list) {
+  const v = list.filter((x) => typeof x === 'number').sort((a, b) => a - b);
+  if (!v.length) return { mid: 0, lo: 0, hi: 0 };
+  const m = v.length >> 1;
+  return { mid: v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2, lo: v[0], hi: v.at(-1) };
+}
 export function fromOpenMeteo(json) {
   const h = json.hourly;
-  return h.time.map((time, i) => ({
-    time, t: h.temperature_2m[i], rh: h.relative_humidity_2m[i], wind: h.wind_speed_10m[i], cloud: h.cloud_cover[i],
-    sun: h.shortwave_radiation[i], snow: h.snowfall[i], rain: h.rain[i], depth: (h.snow_depth[i] ?? 0) * 100,
-  })).filter((x) => x.t !== null && x.t !== undefined && x.sun !== null);
+  const get = (k) => h[`${k}_best_match`] ?? h[k] ?? [];
+  const [t, rh, wind, cloud, sun, snow, rain] = ['temperature_2m', 'relative_humidity_2m', 'wind_speed_10m', 'cloud_cover', 'shortwave_radiation', 'snowfall', 'rain'].map(get);
+  const depths = Object.keys(h).filter((k) => k.startsWith('snow_depth')).map((k) => h[k]);
+  return h.time.map((time, i) => {
+    const d = middle(depths.map((x) => x[i]));
+    return { time, t: t[i], rh: rh[i], wind: wind[i], cloud: cloud[i], sun: sun[i], snow: snow[i], rain: rain[i], depth: d.mid * 100, lo: d.lo * 100, hi: d.hi * 100 };
+  }).filter((x) => x.t !== null && x.t !== undefined && x.sun !== null);
 }
 export const HOURLY = 'temperature_2m,relative_humidity_2m,wind_speed_10m,cloud_cover,shortwave_radiation,snowfall,rain,snow_depth';

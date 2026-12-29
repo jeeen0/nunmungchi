@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { simulate, windows, snowman, wetBulb, classify } from '../src/model.js';
+import { simulate, windows, snowman, wetBulb, classify, fromOpenMeteo } from '../src/model.js';
 
 const day = (f) => Array.from({ length: 48 }, (_, i) => {
   const h = i % 24;
@@ -27,3 +27,8 @@ test('눈사람 무게와 눈 넓이', () => {
   assert.equal(s.kg, 59); assert.equal(s.area, 3.9);
 });
 test('습구온도 근사', () => assert.ok(Math.abs(wetBulb(20, 50) - 13.7) < 0.2));
+test('모형마다 다른 적설은 가운데 값을 쓴다', () => {
+  const h = fromOpenMeteo({ hourly: { time: ['a'], temperature_2m_best_match: [-1], shortwave_radiation_best_match: [0], snow_depth_best_match: [0.01], snow_depth_x: [0.31], snow_depth_y: [0.03], snow_depth_z: [0.09] } });
+  assert.deepEqual([h[0].t, Math.round(h[0].depth), h[0].lo, h[0].hi], [-1, 6, 1, 31]);
+  assert.equal(fromOpenMeteo({ hourly: { time: ['a'], temperature_2m: [-1], shortwave_radiation: [0], snow_depth: [0.02] } })[0].depth, 2);
+});

@@ -18,6 +18,7 @@ const today = now.slice(0, 10);
 const madeAt = `${Number(made.slice(5, 7))}월 ${Number(made.slice(8, 10))}일 ${clock(Number(made.slice(11, 13)))}`;
 const [wy, wm, wd] = G.week.split('-').map(Number);
 const week = `${wy}년 ${wm}월 ${wd}일 주 측정`;
+const w = G.words;
 const qurl = (slug) => `https://www.genrank.com/ko-kr/q/${slug}`;
 const qtext = Object.fromEntries(G.questions.map((q) => [q.slug, q.text]));
 
@@ -28,7 +29,7 @@ const places = all.filter((p) => G.places[p.slug] && F.places[p.slug]).map((p) =
   return { ...p, rows: F.places[p.slug].hours, hours, o, v: verdict(o, today), rec, score: rec.reduce((s, r) => s + r.mentions4w, 0), hist: H.places[p.slug] };
 });
 if (!places.length) throw new Error('보여 줄 장소가 없습니다. 자료를 먼저 받으세요.');
-const key = (p) => (p.o.next ? `0${p.o.next.day}${String(p.o.next.start).padStart(2, '0')}` : p.o.press ? `1${p.o.press.day}` : p.o.now.depth >= 2 ? '2' : '3') + String(1000 - p.score);
+const key = (p) => (p.o.next ? `${p.o.depth >= 5 ? 0 : 1}${p.o.next.day}${String(p.o.next.start).padStart(2, '0')}` : p.o.press ? `2${p.o.press.day}` : p.o.now.depth >= 2 ? '3' : '4') + String(1000 - p.score);
 const sorted = [...places].sort((a, b) => key(a).localeCompare(key(b)));
 const lead = sorted.find((p) => p.kind === '축제' && p.o.next) ?? sorted[0];
 
@@ -65,14 +66,14 @@ ${scene(p.o.now.state)}
 <ul class="key">${['good', 'press', 'dry', 'crust', 'drip', 'none'].map((s) => `<li>${glyph(s)}${STATES[s].label}</li>`).join('')}</ul>
 <h2>눈사람은 얼마나 크게</h2>
 <div class="sizes" id="sizes">${SIZES.map((s) => `<button type="button" value="${s.cm}" aria-pressed="${s.cm === 90}">${s.label}</button>`).join('')}</div>
-<p id="size">${sizeLine(90, p.o.now.depth)}</p>
+<p id="size">${sizeLine(90, p.o.now)}</p>
 <h2>이 눈엔 이걸 챙겨요</h2>
 <ul class="kit" id="kit">${KIT[p.o.now.state].map((k) => `<li>${k}</li>`).join('')}</ul>`;
 
 const h1 = (p) => `<h1><span id="name">${esc(p.name)}</span><span id="head">${p.v.head}</span></h1>`;
 const item = (p) => {
   const st = p.o.next ? 'good' : p.o.press ? 'press' : p.o.now.state === 'good' ? 'dry' : p.o.now.state;
-  return `<li data-kind="${p.kind}"><a href="${BASE}p/${p.slug}/">${glyph(st)}<b>${esc(p.name)}</b><span>${p.v.head}</span></a></li>`;
+  return `<li data-kind="${p.kind}"><a href="${BASE}p/${p.slug}/">${glyph(st)}<b>${esc(p.name)}</b><span>${p.v.head}${p.o.next || p.o.press ? ` <i>눈 ${p.o.depth}cm</i>` : ''}</span></a></li>`;
 };
 const json = (p, page) => `<script type="application/json" id="data">${JSON.stringify({ page, base: BASE, sample, now, madeAt, start: F.start, place: { slug: p.slug, name: p.name, addr: p.addr, lat: p.lat, lon: p.lon }, hours: p.rows }).replace(/</g, '\\u003c')}</script>`;
 
@@ -86,7 +87,7 @@ ${sample ? '<div class="note">시험용 자료로 만든 화면이에요. 실제
 <header><a class="mark" href="${BASE}">${LOGO}눈뭉치</a><button type="button" class="plain" id="here"${data ? '' : ' hidden'}>내가 있는 곳은?</button></header>
 <main>${body}</main>
 <footer><p>AI 추천 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a> (${week}). AI가 추천한 횟수일 뿐, 어디가 더 좋다는 뜻은 아니에요.</p>
-<p>날씨 출처: <a href="https://open-meteo.com/">Open-Meteo</a>(CC BY 4.0). 눈 상태는 예보로 계산한 어림값이고, 스키장에 뿌린 인공눈은 셈에 넣지 않았어요. 얼음과 도로 사정은 떠나기 전에 축제장에 확인하세요.</p>
+<p>날씨 출처: <a href="https://open-meteo.com/">Open-Meteo</a>(CC BY 4.0). 눈 상태는 예보로 계산한 어림값이고, 쌓인 눈은 예보 모형 네 개의 가운데 값이라 좁은 곳에 몰아서 내린 눈은 놓칠 수 있어요. 스키장에 뿌린 인공눈은 셈에 넣지 않았어요. 얼음과 도로 사정은 떠나기 전에 축제장에 확인하세요.</p>
 <p><a href="${BASE}why/">왜 어떤 눈은 안 뭉쳐질까</a>${REPO ? ` · <a href="${esc(REPO)}">소스 코드</a>` : ''}</p></footer>
 ${data}<script type="module" src="${BASE}app.js"></script></body></html>`;
 }
@@ -95,9 +96,9 @@ const pages = [];
 const add = (path, o) => pages.push({ path, html: html({ path, ...o }) });
 
 add('', { title: '눈뭉치 | AI가 추천한 겨울 여행지, 눈사람은 언제 뭉쳐질까', desc: `아이와 눈사람 만들러 갈 곳을 고를 때, 눈이 손에 붙는 시간을 알려 줘요. 이번 주 AI 추천지 ${places.length}곳을 시간마다 계산했어요.`, og: 'index', data: json(lead, 'index'),
-  body: `<p class="for">AI가 추천한 겨울 여행지에서 눈사람이 뭉쳐지는 시간을 알려 줘요.</p>${panel(lead, h1(lead))}
-<h2>먼저 뭉쳐지는 곳부터</h2><p hidden><a id="last" href="${BASE}">지난번에 본 곳</a></p>
-<p class="src">이번 주 AI가 추천한 곳 중 자리를 아는 <span id="count">${places.length}곳</span>이에요. (${week}) <a href="${qurl(G.questions[0].slug)}">GenRank.com에서 원문 보기</a></p>
+  body: `<p class="for">AI가 추천한 겨울 여행지에서 눈사람이 뭉쳐지는 시간을 알려 줘요.${G.sample || w.뭉침 ? '' : ` 이번 주 AI 답변 ${G.texts ?? G.answers}개 가운데 눈이 뭉치는지 말한 답은 하나도 없었어요.`}</p>${panel(lead, h1(lead))}
+<h2>눈이 넉넉한 곳부터</h2><p hidden><a id="last" href="${BASE}">지난번에 본 곳</a></p>
+<p class="src">이번 주 AI가 추천한 곳 중 자리를 아는 <span id="count">${places.length}곳</span>이에요. 5cm 넘게 쌓인 곳을 앞에, 그 안에서는 먼저 뭉쳐지는 순서로 놓았어요. (${week}) <a href="${qurl(G.questions[0].slug)}">GenRank.com에서 원문 보기</a></p>
 <div class="kinds" id="kinds"><button type="button" value="" aria-pressed="true">전부</button>${[...new Set(all.map((p) => p.kind))].map((k) => `<button type="button" value="${k}" aria-pressed="false">${k}</button>`).join('')}</div>
 <ul class="places" id="places">${sorted.map(item).join('')}</ul>` });
 
@@ -111,12 +112,12 @@ for (const q of G.questions) {
   const list = sorted.filter((p) => p.rec.some((r) => r.q === q.slug));
   if (!list.length) continue;
   add(`q/${q.slug}/`, { title: `“${q.text}” AI 추천지의 눈 상태 | 눈뭉치`, desc: `AI에게 “${q.text}”라고 물어 나온 ${list.length}곳에서 눈사람이 뭉쳐지는 시간을 모았어요.`, og: 'index',
-    body: `<h1>“${esc(q.text)}”라고 물으면 나오는 곳의 눈</h1><p class="sub">${list.length}곳을 먼저 뭉쳐지는 순서로 놓았어요.</p><p class="src">${week}. <a href="${qurl(q.slug)}">GenRank.com에서 답변 원문 보기</a></p><ul class="places">${list.map(item).join('')}</ul>` });
+    body: `<h1>“${esc(q.text)}”라고 물으면 나오는 곳의 눈</h1><p class="sub">${list.length}곳이에요. 5cm 넘게 쌓인 곳을 앞에, 그 안에서는 먼저 뭉쳐지는 순서로 놓았어요.</p><p class="src">${week}. <a href="${qurl(q.slug)}">GenRank.com에서 답변 원문 보기</a></p><ul class="places">${list.map(item).join('')}</ul>` });
 }
 
 const hist = places.filter((p) => p.hist && p.hist.snowDays >= 5).map((p) => ({ ...p, share: Math.round((p.hist.goodDays / p.hist.snowDays) * 100) }));
 const most = [...hist].sort((a, b) => b.hist.snowDays - a.hist.snowDays).slice(0, 8);
-const w = G.words, said = `이번 주 AI 답변 ${G.answers}개를 읽어 보니 눈사람을 꺼낸 답은 ${w.눈사람}개, 눈이 뭉치는지 말한 답은 ${w.뭉침}개였어요.`;
+const said = `이번 주 AI 답변 ${G.texts ?? G.answers}개를 읽어 보니 눈사람을 꺼낸 답은 ${w.눈사람}개, 눈이 뭉치는지 말한 답은 ${w.뭉침}개였어요.`;
 add('why/', { title: '왜 어떤 눈은 안 뭉쳐질까 | 눈뭉치', desc: '눈이 많이 쌓인 곳일수록 눈사람이 잘 만들어질까? 물기 0%면 산더미처럼 쌓여도 안 뭉쳐져요.', og: 'why',
   body: `<h1>눈이 많아도 눈사람이 안 되는 날</h1><p class="sub">눈알갱이는 물기가 있어야 서로 붙어요. 너무 추우면 물기가 0%라 산더미처럼 쌓여도 손에서 흩어져요.</p>
 <h2>눈 많은 추천지 ${most.length}곳의 지난 열 겨울</h2><table><tr><th>곳</th><th class="n">눈 쌓인 날</th><th class="n">뭉쳐진 날</th></tr>${most.map((p) => `<tr><td><a href="${BASE}p/${p.slug}/">${esc(p.name)}</a></td><td class="n">${p.hist.snowDays}일</td><td class="n">${p.hist.goodDays}일 (${p.share}%)</td></tr>`).join('')}</table>

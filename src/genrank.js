@@ -19,17 +19,19 @@ export function digest(payload, places) {
   const byPlace = {};
   const unmatched = new Map();
   const words = Object.fromEntries(Object.keys(WORDS).map((k) => [k, 0]));
-  let answers = 0;
+  let answers = 0, texts = 0;
+  const matched = {};
   const questions = payload.results.map((r) => {
     for (const m of r.models) models[m.model_id] = m.name;
     const names = Object.fromEntries((r.entities ?? []).map((e) => [e.id, e.name]));
     const seen = {};
     for (const a of r.responses.filter((x) => x.status === 'ok')) {
       answers += 1;
+      if (a.response_text) texts += 1;
       for (const [k, re] of Object.entries(WORDS)) if (re.test(a.response_text ?? '')) words[k] += 1;
       for (const e of a.entities ?? []) {
         const slug = matchPlace(e.name, places);
-        if (slug) (seen[slug] ??= new Set()).add(a.model_id);
+        if (slug) { (seen[slug] ??= new Set()).add(a.model_id); (matched[slug] ??= new Set()).add(e.name); }
         else unmatched.set(e.name, (unmatched.get(e.name) ?? 0) + 1);
       }
     }
@@ -48,5 +50,5 @@ export function digest(payload, places) {
     }
     return { slug: r.question.slug, text: r.question.text, week: r.week_start, places: [...slugs] };
   });
-  return { week, fetchedAt: new Date().toISOString(), models, questions, places: byPlace, answers, words, unmatched: [...unmatched].sort((a, b) => b[1] - a[1]) };
+  return { week, fetchedAt: new Date().toISOString(), models, questions, places: byPlace, answers, texts, words, matched: Object.fromEntries(Object.entries(matched).map(([k, v]) => [k, [...v]])), unmatched: [...unmatched].sort((a, b) => b[1] - a[1]) };
 }

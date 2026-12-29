@@ -17,7 +17,7 @@ export const span = (w) => `${clock(w.start)}부터 ${(w.start < 12) === (w.end 
 // 저장된 줄([상태, 기온, 물기, 적설, 겉면 온도])을 풀어 시각을 붙인다.
 export function unpack(rows, start) {
   const t0 = Date.parse(`${start}:00Z`);
-  return rows.map((r, i) => ({ time: new Date(t0 + i * 36e5).toISOString().slice(0, 16), state: r[0], t: r[1], water: r[2], depth: r[3], ts: r[4] }));
+  return rows.map((r, i) => ({ time: new Date(t0 + i * 36e5).toISOString().slice(0, 16), state: r[0], t: r[1], water: r[2], depth: r[3], ts: r[4], lo: r[5] ?? r[3], hi: r[6] ?? r[3] }));
 }
 
 export function outlook(hours, nowTime) {
@@ -25,15 +25,19 @@ export function outlook(hours, nowTime) {
   const good = windows(hours, { from: nowTime, states: ['good'], min: 1 });
   const press = windows(hours, { from: nowTime, states: ['press'], min: 2 });
   const long = good.filter((w) => w.end - w.start >= 2);
-  return { now, next: long[0] ?? good[0] ?? null, press: press[0] ?? null, good };
+  const next = long[0] ?? good[0] ?? null, best = next ?? press[0];
+  const then = best && hours.find((h) => h.time === `${best.day}T${String(best.start).padStart(2, '0')}:00`);
+  const hi = Math.max(0, ...hours.filter((h) => h.time >= nowTime).map((h) => h.hi));
+  return { now, next, press: press[0] ?? null, good, depth: then?.depth ?? now.depth, hi };
 }
 
 export function verdict(o, today) {
   const isNow = o.next && o.next.day === today && o.now.time.slice(0, 10) === today && Number(o.now.time.slice(11, 13)) >= o.next.start;
-  if (isNow) return { head: '지금 뭉쳐져요', sub: `${clock(o.next.end)}까지 굴릴 수 있어요.` };
-  if (o.next) return { head: `${dayName(o.next.day, today)} ${span(o.next)} 뭉쳐져요`, sub: `지금은 ${nowLine(o.now)}` };
+  const thin = o.depth < 5 ? ` 눈이 ${o.depth}cm쯤으로 얇아 작은 눈사람이 알맞아요.` : '';
+  if (isNow) return { head: '지금 뭉쳐져요', sub: `${clock(o.next.end)}까지 굴릴 수 있어요.${thin}` };
+  if (o.next) return { head: `${dayName(o.next.day, today)} ${span(o.next)} 뭉쳐져요`, sub: o.now.state === 'none' ? `눈이 예보대로 더 쌓이면 굴릴 수 있어요.${thin}` : `지금은 ${nowLine(o.now)}${thin}` };
   if (o.press) return { head: `${dayName(o.press.day, today)} ${clock(o.press.start)}쯤 꾹 누르면 뭉쳐져요`, sub: `이번 주에 저절로 붙을 만큼 녹는 시간은 없어요. 지금은 ${nowLine(o.now)}` };
-  if (o.now.depth < 2) return { head: '이번 주엔 굴릴 눈이 없어요', sub: '눈이 2cm 넘게 쌓여야 굴러가요.' };
+  if (o.now.depth < 2) return { head: '이번 주엔 굴릴 눈이 없어요', sub: o.hi >= 3 ? `눈이 2cm 넘게 쌓여야 굴러가요. ${o.hi}cm까지 쌓인다고 본 예보도 있으니 갈 마음이 있다면 그곳에 물어보세요.` : '눈이 2cm 넘게 쌓여야 굴러가요.' };
   return { head: '이번 주엔 안 뭉쳐져요', sub: nowLine(o.now) };
 }
 
@@ -79,10 +83,10 @@ export function strip(hours, today, picked) {
 }
 
 export const SIZES = [{ id: 'kid', cm: 60, label: '어른 무릎 위' }, { id: 'child', cm: 90, label: '두 살 아이 키' }, { id: 'school', cm: 120, label: '일곱 살 아이 키' }];
-export function sizeLine(cm, depth) {
+export function sizeLine(cm, { depth, lo = depth, hi = depth }) {
   if (depth < 2) return '쌓인 눈이 2cm를 넘으면 계산해 드려요.';
   const s = snowman(cm, depth);
   const lot = s.area / 12.5; // 일반형 주차칸 2.5m x 5m
   const where = lot < 0.35 ? '주차칸의 4분의 1' : lot < 0.7 ? '주차칸 절반' : `주차칸 ${Math.max(1, Math.round(lot))}칸`;
-  return `몸통 지름 ${s.bodyCm}cm, 머리 ${s.headCm}cm. 쌓인 눈 ${depth}cm면 ${where}쯤 되는 눈밭을 굴리면 돼요. 머리는 ${s.headKg}kg이라 ${s.headKg <= 8 ? '아이와 둘이 들 만해요.' : s.headKg <= 20 ? '어른이 들어 올려요.' : '어른 둘이 들어야 해요.'}`;
+  return `몸통 지름 ${s.bodyCm}cm, 머리 ${s.headCm}cm. 쌓인 눈 ${depth}cm면 ${where}쯤 되는 눈밭을 굴리면 돼요.${hi - lo >= 2 ? ` 쌓인 눈은 예보마다 ${lo}~${hi}cm로 달라요.` : ''} 머리는 ${s.headKg}kg이라 ${s.headKg <= 8 ? '아이와 둘이 들 만해요.' : s.headKg <= 20 ? '어른이 들어 올려요.' : '어른 둘이 들어야 해요.'}`;
 }

@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths-ignore: ['data/forecast.json', 'data/genrank.json', 'data/history.json', '**.md']
   workflow_dispatch:
+    inputs:
+      force: { description: 'GenRank 자료를 다시 받기', type: boolean, default: false }
 permissions:
   contents: write
   pages: write
@@ -24,7 +26,7 @@ jobs:
       - run: npm test
       - name: GenRank.com 추천 받기 (새 주가 나왔을 때만)
         env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
-        run: npm run fetch:genrank || echo "::warning::GenRank를 받지 못해 저장해 둔 자료를 씁니다"
+        run: npm run fetch:genrank ${{ inputs.force && '-- --force' || '' }} || echo "::warning::GenRank를 받지 못해 저장해 둔 자료를 씁니다"
       - name: 날씨 예보 받기
         run: npm run fetch:weather || echo "::warning::예보를 받지 못해 저장해 둔 자료를 씁니다"
       - name: 지난 열 겨울 받기 (처음 한 번)

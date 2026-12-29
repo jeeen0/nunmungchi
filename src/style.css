@@ -52,7 +52,7 @@ button,.btn{font:inherit;color:inherit;cursor:pointer}
 .places{list-style:none;margin:8px 0 0;padding:0}
 .places a{display:grid;grid-template-columns:34px 1fr;gap:2px 10px;padding:13px 0;text-decoration:none;border-top:1px solid var(--deep);align-items:center}
 .places svg{width:30px;height:30px;fill:var(--mute);grid-row:1/3}
-.places b{font-weight:700}.places span{color:var(--mute);font-size:15px}
+.places i{font-style:normal;white-space:nowrap}.places b{font-weight:700}.places span{color:var(--mute);font-size:15px}
 .src{font-size:15px;color:var(--mute)}
 .note{background:var(--mitt);color:#fff;text-align:center;padding:8px 16px;font-size:15px}
 .live{color:var(--mute);font-size:15px;min-height:24px}
