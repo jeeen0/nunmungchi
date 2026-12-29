@@ -1,6 +1,6 @@
 {
  "week": "2026-12-27",
- "fetchedAt": "2026-12-29T01:58:20.646Z",
+ "fetchedAt": "2026-12-29T02:05:10.126Z",
  "models": {
   "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
   "google/gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
@@ -64,6 +64,7 @@
     "odaesan-woljeongsa",
     "deogyusan-muju",
     "cheonggyecheon",
+    "daegwallyeong-nunkkot",
     "yangpyeong-bingsongeo",
     "namiseom",
     "vivaldi"
@@ -80,6 +81,7 @@
     "jeonju-hanok",
     "bulguksa",
     "hallasan-1100",
+    "daegwallyeong-nunkkot",
     "pocheon-dongjanggun",
     "jirisan-seongsamjae",
     "bukhansan",
@@ -111,6 +113,7 @@
     "namiseom",
     "seoulsup",
     "gwanghwamun",
+    "cheonggyecheon",
     "achimgoyo",
     "pyeongchang-songeo",
     "bulguksa",
@@ -159,7 +162,14 @@
     "models": [
      "serpapi/google-ai-overview"
     ],
-    "mentions4w": 2
+    "mentions4w": 4
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 1
    }
   ],
   "hwacheon-sancheoneo": [
@@ -338,6 +348,18 @@
      "serpapi/naver-ai-overview"
     ],
     "mentions4w": 7
+   },
+   {
+    "q": "places-best-general",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [
+     "openai/gpt-6-luna"
+    ],
+    "mentions4w": 3
    }
   ],
   "jecheon-winter": [
@@ -741,11 +763,133 @@
   ]
  },
  "answers": 42,
+ "texts": 42,
  "words": {
   "눈사람": 0,
   "뭉침": 0,
   "적설": 0,
   "기온": 2
+ },
+ "matched": {
+  "cheonggyecheon": [
+   "서울 빛초롱 축제",
+   "청계천",
+   "청계광장",
+   "청계천 빛 축제"
+  ],
+  "hwacheon-sancheoneo": [
+   "화천 산천어축제"
+  ],
+  "pyeongchang-songeo": [
+   "평창 송어축제"
+  ],
+  "inje-bingeo": [
+   "인제 빙어 축제"
+  ],
+  "hongcheon-kkong": [
+   "홍천강 꽁꽁축제"
+  ],
+  "taebaeksan-nun": [
+   "태백산 눈축제"
+  ],
+  "cheongyang-alps": [
+   "청양 알프스마을 얼음분수축제"
+  ],
+  "cheorwon-hantan": [
+   "철원 한탄강 얼음트레킹 축제"
+  ],
+  "gwanghwamun": [
+   "서울라이트 광화문",
+   "광화문 마켓",
+   "광화문",
+   "광화문광장"
+  ],
+  "achimgoyo": [
+   "가평 아침고요수목원 오색별빛정원전",
+   "가평 아침고요수목원"
+  ],
+  "pocheon-dongjanggun": [
+   "포천 백운계곡 동장군 축제",
+   "포천 백운계곡",
+   "동장군축제"
+  ],
+  "bonghwa-buncheon": [
+   "한겨울 분천 산타마을"
+  ],
+  "daegwallyeong-nunkkot": [
+   "대관령 눈꽃축제",
+   "대관령"
+  ],
+  "jecheon-winter": [
+   "제천 겨울왕국 페스티벌"
+  ],
+  "yongpyong": [
+   "모나용평 스키장",
+   "용평",
+   "모나용평"
+  ],
+  "high1": [
+   "하이원리조트",
+   "하이원"
+  ],
+  "phoenix": [
+   "휘닉스 리조트 평창",
+   "휘닉스 파크",
+   "휘닉스 스노우파크"
+  ],
+  "jisan": [
+   "지산 포레스트 리조트"
+  ],
+  "gonjiam": [
+   "곤지암리조트",
+   "곤지암"
+  ],
+  "elysian": [
+   "엘리시안 강촌"
+  ],
+  "vivaldi": [
+   "비발디파크"
+  ],
+  "alpensia": [
+   "알펜시아"
+  ],
+  "deogyusan-muju": [
+   "무주 덕유산 리조트"
+  ],
+  "seoulsup": [
+   "서울숲"
+  ],
+  "bukhansan": [
+   "북한산 둘레길",
+   "북한산"
+  ],
+  "dumulmeori": [
+   "두물머리"
+  ],
+  "jeonju-hanok": [
+   "전주 한옥마을"
+  ],
+  "hwadamsup": [
+   "화담숲"
+  ],
+  "bulguksa": [
+   "불국사"
+  ],
+  "namiseom": [
+   "남이섬"
+  ],
+  "seoraksan": [
+   "속초 설악산 권금성",
+   "설악산 국립공원",
+   "설악산"
+  ],
+  "hallasan-1100": [
+   "한라산 영실코스",
+   "한라산"
+  ],
+  "jirisan-seongsamjae": [
+   "지리산"
+  ]
  },
  "unmatched": [
   [
@@ -1045,10 +1189,6 @@
    1
   ],
   [
-   "광화문",
-   1
-  ],
-  [
    "민락수변공원",
    1
   ],
@@ -1321,10 +1461,6 @@
    1
   ],
   [
-   "대관령",
-   1
-  ],
-  [
    "정동심곡 바다부채길",
    1
   ],
@@ -1490,14 +1626,6 @@
   ],
   [
    "서순라길",
-   1
-  ],
-  [
-   "청계천",
-   1
-  ],
-  [
-   "청계광장",
    1
   ],
   [
@@ -1702,10 +1830,6 @@
   ],
   [
    "율암온천",
-   1
-  ],
-  [
-   "청계천 빛 축제",
    1
   ],
   [
