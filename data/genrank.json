@@ -1,0 +1,1752 @@
+{
+ "week": "2026-12-27",
+ "fetchedAt": "2026-12-29T01:58:20.646Z",
+ "models": {
+  "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
+  "google/gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
+  "openai/gpt-6-luna": "GPT-6 Luna",
+  "serpapi/google-ai-overview": "Google AI Overviews",
+  "serpapi/naver-ai-mode": "Naver AI Tab",
+  "serpapi/naver-ai-overview": "Naver AI Briefing"
+ },
+ "questions": [
+  {
+   "slug": "cultural-best-general-5",
+   "text": "겨울 축제 추천해 줘",
+   "week": "2026-12-27",
+   "places": [
+    "cheonggyecheon",
+    "hwacheon-sancheoneo",
+    "pyeongchang-songeo",
+    "inje-bingeo",
+    "hongcheon-kkong",
+    "taebaeksan-nun",
+    "cheongyang-alps",
+    "cheorwon-hantan",
+    "gwanghwamun",
+    "achimgoyo",
+    "pocheon-dongjanggun",
+    "bonghwa-buncheon",
+    "daegwallyeong-nunkkot",
+    "jecheon-winter",
+    "yangpyeong-bingsongeo"
+   ]
+  },
+  {
+   "slug": "sports-best-general-7",
+   "text": "국내 스키장 어디가 좋아?",
+   "week": "2026-12-27",
+   "places": [
+    "yongpyong",
+    "high1",
+    "phoenix",
+    "jisan",
+    "gonjiam",
+    "elysian",
+    "vivaldi",
+    "alpensia",
+    "deogyusan-muju"
+   ]
+  },
+  {
+   "slug": "places-best-general",
+   "text": "주말에 가볼 만한 곳 추천해 줘",
+   "week": "2026-12-27",
+   "places": [
+    "gwanghwamun",
+    "achimgoyo",
+    "seoulsup",
+    "bukhansan",
+    "dumulmeori",
+    "jeonju-hanok",
+    "hwadamsup",
+    "bulguksa",
+    "odaesan-woljeongsa",
+    "deogyusan-muju",
+    "cheonggyecheon",
+    "yangpyeong-bingsongeo",
+    "namiseom",
+    "vivaldi"
+   ]
+  },
+  {
+   "slug": "travel-attractions-best-general",
+   "text": "국내 관광 명소 추천해 줘",
+   "week": "2026-12-27",
+   "places": [
+    "namiseom",
+    "yongpyong",
+    "seoraksan",
+    "jeonju-hanok",
+    "bulguksa",
+    "hallasan-1100",
+    "pocheon-dongjanggun",
+    "jirisan-seongsamjae",
+    "bukhansan",
+    "deogyusan-muju",
+    "seoulsup",
+    "achimgoyo",
+    "cheongyang-alps",
+    "cheonggyecheon"
+   ]
+  },
+  {
+   "slug": "travel-attractions-best-general-4",
+   "text": "데이트하기 좋은 명소 추천해 줘",
+   "week": "2026-12-27",
+   "places": [
+    "seoulsup",
+    "cheonggyecheon",
+    "namiseom",
+    "gwanghwamun",
+    "jeonju-hanok"
+   ]
+  },
+  {
+   "slug": "attractions-families-ko",
+   "text": "가족이 가기 좋은 명소는?",
+   "week": "2026-12-27",
+   "places": [
+    "jeonju-hanok",
+    "namiseom",
+    "seoulsup",
+    "gwanghwamun",
+    "achimgoyo",
+    "pyeongchang-songeo",
+    "bulguksa",
+    "seoraksan",
+    "dumulmeori"
+   ]
+  },
+  {
+   "slug": "mountains-hiking-ko",
+   "text": "등산하기 가장 좋은 산은 어디인가?",
+   "week": "2026-12-27",
+   "places": [
+    "bukhansan",
+    "seoraksan",
+    "jirisan-seongsamjae",
+    "hallasan-1100",
+    "deogyusan-muju",
+    "odaesan-woljeongsa"
+   ]
+  }
+ ],
+ "places": {
+  "cheonggyecheon": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "serpapi/naver-ai-mode",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 14
+   },
+   {
+    "q": "places-best-general",
+    "models": [],
+    "mentions4w": 2
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "travel-attractions-best-general-4",
+    "models": [
+     "serpapi/google-ai-overview"
+    ],
+    "mentions4w": 2
+   }
+  ],
+  "hwacheon-sancheoneo": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 19
+   }
+  ],
+  "pyeongchang-songeo": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 19
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [],
+    "mentions4w": 1
+   }
+  ],
+  "inje-bingeo": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "anthropic/claude-haiku-5.5"
+    ],
+    "mentions4w": 1
+   }
+  ],
+  "hongcheon-kkong": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "google/gemini-3.5-flash-lite"
+    ],
+    "mentions4w": 5
+   }
+  ],
+  "taebaeksan-nun": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview"
+    ],
+    "mentions4w": 9
+   }
+  ],
+  "cheongyang-alps": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "google/gemini-3.5-flash-lite",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 5
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [],
+    "mentions4w": 1
+   }
+  ],
+  "cheorwon-hantan": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "google/gemini-3.5-flash-lite"
+    ],
+    "mentions4w": 4
+   }
+  ],
+  "gwanghwamun": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "google/gemini-3.5-flash-lite"
+    ],
+    "mentions4w": 6
+   },
+   {
+    "q": "places-best-general",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "openai/gpt-6-luna"
+    ],
+    "mentions4w": 6
+   },
+   {
+    "q": "travel-attractions-best-general-4",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 1
+   }
+  ],
+  "achimgoyo": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "google/gemini-3.5-flash-lite",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 7
+   },
+   {
+    "q": "places-best-general",
+    "models": [
+     "google/gemini-3.5-flash-lite",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-mode"
+    ],
+    "mentions4w": 9
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 3
+   }
+  ],
+  "pocheon-dongjanggun": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "openai/gpt-6-luna"
+    ],
+    "mentions4w": 3
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [
+     "openai/gpt-6-luna"
+    ],
+    "mentions4w": 2
+   }
+  ],
+  "bonghwa-buncheon": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "serpapi/google-ai-overview"
+    ],
+    "mentions4w": 4
+   }
+  ],
+  "daegwallyeong-nunkkot": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 7
+   }
+  ],
+  "jecheon-winter": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 2
+   }
+  ],
+  "yangpyeong-bingsongeo": [
+   {
+    "q": "cultural-best-general-5",
+    "models": [],
+    "mentions4w": 6
+   },
+   {
+    "q": "places-best-general",
+    "models": [],
+    "mentions4w": 1
+   }
+  ],
+  "yongpyong": [
+   {
+    "q": "sports-best-general-7",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-mode",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 13
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [
+     "anthropic/claude-haiku-5.5"
+    ],
+    "mentions4w": 1
+   }
+  ],
+  "high1": [
+   {
+    "q": "sports-best-general-7",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-mode",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 17
+   }
+  ],
+  "phoenix": [
+   {
+    "q": "sports-best-general-7",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-mode",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 13
+   }
+  ],
+  "jisan": [
+   {
+    "q": "sports-best-general-7",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "serpapi/google-ai-overview"
+    ],
+    "mentions4w": 8
+   }
+  ],
+  "gonjiam": [
+   {
+    "q": "sports-best-general-7",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-mode",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 21
+   }
+  ],
+  "elysian": [
+   {
+    "q": "sports-best-general-7",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 15
+   }
+  ],
+  "vivaldi": [
+   {
+    "q": "sports-best-general-7",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 18
+   },
+   {
+    "q": "places-best-general",
+    "models": [],
+    "mentions4w": 1
+   }
+  ],
+  "alpensia": [
+   {
+    "q": "sports-best-general-7",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 9
+   }
+  ],
+  "deogyusan-muju": [
+   {
+    "q": "sports-best-general-7",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 8
+   },
+   {
+    "q": "places-best-general",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [],
+    "mentions4w": 4
+   },
+   {
+    "q": "mountains-hiking-ko",
+    "models": [],
+    "mentions4w": 3
+   }
+  ],
+  "seoulsup": [
+   {
+    "q": "places-best-general",
+    "models": [
+     "google/gemini-3.5-flash-lite",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 5
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "travel-attractions-best-general-4",
+    "models": [
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna"
+    ],
+    "mentions4w": 14
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview"
+    ],
+    "mentions4w": 6
+   }
+  ],
+  "bukhansan": [
+   {
+    "q": "places-best-general",
+    "models": [
+     "google/gemini-3.5-flash-lite"
+    ],
+    "mentions4w": 1
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "mountains-hiking-ko",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-mode",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 21
+   }
+  ],
+  "dumulmeori": [
+   {
+    "q": "places-best-general",
+    "models": [
+     "serpapi/google-ai-overview"
+    ],
+    "mentions4w": 8
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [],
+    "mentions4w": 1
+   }
+  ],
+  "jeonju-hanok": [
+   {
+    "q": "places-best-general",
+    "models": [
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 8
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "serpapi/google-ai-overview"
+    ],
+    "mentions4w": 13
+   },
+   {
+    "q": "travel-attractions-best-general-4",
+    "models": [],
+    "mentions4w": 2
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite"
+    ],
+    "mentions4w": 5
+   }
+  ],
+  "hwadamsup": [
+   {
+    "q": "places-best-general",
+    "models": [
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 4
+   }
+  ],
+  "bulguksa": [
+   {
+    "q": "places-best-general",
+    "models": [
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 2
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 12
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [],
+    "mentions4w": 1
+   }
+  ],
+  "odaesan-woljeongsa": [
+   {
+    "q": "places-best-general",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "mountains-hiking-ko",
+    "models": [],
+    "mentions4w": 2
+   }
+  ],
+  "namiseom": [
+   {
+    "q": "places-best-general",
+    "models": [],
+    "mentions4w": 5
+   },
+   {
+    "q": "travel-attractions-best-general",
+    "models": [
+     "anthropic/claude-haiku-5.5"
+    ],
+    "mentions4w": 2
+   },
+   {
+    "q": "travel-attractions-best-general-4",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [
+     "google/gemini-3.5-flash-lite"
+    ],
+    "mentions4w": 4
+   }
+  ],
+  "seoraksan": [
+   {
+    "q": "travel-attractions-best-general",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "serpapi/google-ai-overview"
+    ],
+    "mentions4w": 6
+   },
+   {
+    "q": "attractions-families-ko",
+    "models": [],
+    "mentions4w": 1
+   },
+   {
+    "q": "mountains-hiking-ko",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 19
+   }
+  ],
+  "hallasan-1100": [
+   {
+    "q": "travel-attractions-best-general",
+    "models": [
+     "anthropic/claude-haiku-5.5"
+    ],
+    "mentions4w": 5
+   },
+   {
+    "q": "mountains-hiking-ko",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "openai/gpt-6-luna",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 17
+   }
+  ],
+  "jirisan-seongsamjae": [
+   {
+    "q": "travel-attractions-best-general",
+    "models": [
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 1
+   },
+   {
+    "q": "mountains-hiking-ko",
+    "models": [
+     "anthropic/claude-haiku-5.5",
+     "google/gemini-3.5-flash-lite",
+     "serpapi/google-ai-overview",
+     "serpapi/naver-ai-overview"
+    ],
+    "mentions4w": 15
+   }
+  ]
+ },
+ "answers": 42,
+ "words": {
+  "눈사람": 0,
+  "뭉침": 0,
+  "적설": 0,
+  "기온": 2
+ },
+ "unmatched": [
+  [
+   "아차산",
+   6
+  ],
+  [
+   "성수동",
+   6
+  ],
+  [
+   "대릉원",
+   6
+  ],
+  [
+   "경주",
+   5
+  ],
+  [
+   "동궁과 월지",
+   4
+  ],
+  [
+   "해운대",
+   4
+  ],
+  [
+   "감천문화마을",
+   4
+  ],
+  [
+   "N서울타워",
+   4
+  ],
+  [
+   "성산일출봉",
+   4
+  ],
+  [
+   "인왕산",
+   4
+  ],
+  [
+   "함평 겨울빛축제",
+   3
+  ],
+  [
+   "서울윈터페스타",
+   3
+  ],
+  [
+   "전주 경기전",
+   3
+  ],
+  [
+   "해동 용궁사",
+   3
+  ],
+  [
+   "북촌 한옥마을",
+   3
+  ],
+  [
+   "도담삼봉",
+   3
+  ],
+  [
+   "오동도",
+   3
+  ],
+  [
+   "제주 협재해수욕장",
+   3
+  ],
+  [
+   "제주",
+   3
+  ],
+  [
+   "황리단길",
+   3
+  ],
+  [
+   "전주",
+   3
+  ],
+  [
+   "서울식물원",
+   3
+  ],
+  [
+   "오크밸리",
+   2
+  ],
+  [
+   "광안리",
+   2
+  ],
+  [
+   "강릉",
+   2
+  ],
+  [
+   "연남동",
+   2
+  ],
+  [
+   "삼청동",
+   2
+  ],
+  [
+   "리움미술관",
+   2
+  ],
+  [
+   "타임스퀘어 영등포",
+   2
+  ],
+  [
+   "코엑스 아쿠아리움",
+   2
+  ],
+  [
+   "롯데월드 아쿠아리움",
+   2
+  ],
+  [
+   "국립과천과학관",
+   2
+  ],
+  [
+   "롯데월드몰",
+   2
+  ],
+  [
+   "서울스카이 전망대",
+   2
+  ],
+  [
+   "국립현대미술관 과천관",
+   2
+  ],
+  [
+   "오죽헌",
+   2
+  ],
+  [
+   "안목해변",
+   2
+  ],
+  [
+   "순천만 습지",
+   2
+  ],
+  [
+   "우도",
+   2
+  ],
+  [
+   "비자림",
+   2
+  ],
+  [
+   "첨성대",
+   2
+  ],
+  [
+   "여수해상케이블카",
+   2
+  ],
+  [
+   "부산",
+   2
+  ],
+  [
+   "강원도",
+   2
+  ],
+  [
+   "롯데월드 어드벤처",
+   2
+  ],
+  [
+   "롯데월드타워",
+   2
+  ],
+  [
+   "석촌호수",
+   2
+  ],
+  [
+   "별마당 도서관 (Starfield Library)",
+   2
+  ],
+  [
+   "여의도 더현대 서울",
+   2
+  ],
+  [
+   "익선동 한옥거리",
+   2
+  ],
+  [
+   "아쿠아플라넷 제주",
+   2
+  ],
+  [
+   "대전 오월드",
+   2
+  ],
+  [
+   "쥬니멀 동물원",
+   2
+  ],
+  [
+   "에코랜드",
+   2
+  ],
+  [
+   "서울어린이대공원",
+   2
+  ],
+  [
+   "소백산",
+   2
+  ],
+  [
+   "남산",
+   2
+  ],
+  [
+   "관악산",
+   2
+  ],
+  [
+   "해운대 빛축제",
+   1
+  ],
+  [
+   "광복로겨울빛트리축제",
+   1
+  ],
+  [
+   "보성 차밭 빛축제",
+   1
+  ],
+  [
+   "함양고종시곶감축제",
+   1
+  ],
+  [
+   "상주 곶감 축제",
+   1
+  ],
+  [
+   "서울광장 스케이트장",
+   1
+  ],
+  [
+   "한강페스티벌",
+   1
+  ],
+  [
+   "제천빨간오뎅축제",
+   1
+  ],
+  [
+   "대천겨울바다사랑 축제",
+   1
+  ],
+  [
+   "공주 겨울공주 군밤축제",
+   1
+  ],
+  [
+   "에덴밸리",
+   1
+  ],
+  [
+   "야놀자",
+   1
+  ],
+  [
+   "놀 (여행·교통 앱)",
+   1
+  ],
+  [
+   "네이버 (포털)",
+   1
+  ],
+  [
+   "오크밸리 스키장",
+   1
+  ],
+  [
+   "경주월드 스노우파크",
+   1
+  ],
+  [
+   "광화문",
+   1
+  ],
+  [
+   "민락수변공원",
+   1
+  ],
+  [
+   "밀락루체페스타",
+   1
+  ],
+  [
+   "광안대교",
+   1
+  ],
+  [
+   "시청 남문광장",
+   1
+  ],
+  [
+   "유성온천 빛의 거리",
+   1
+  ],
+  [
+   "은행동 으능정이 스카이로드",
+   1
+  ],
+  [
+   "임실 산타축제",
+   1
+  ],
+  [
+   "임실치즈테마파크",
+   1
+  ],
+  [
+   "대천해수욕장",
+   1
+  ],
+  [
+   "부천호수식물원 수피아",
+   1
+  ],
+  [
+   "안산식물원",
+   1
+  ],
+  [
+   "부천식물원",
+   1
+  ],
+  [
+   "일월수목원",
+   1
+  ],
+  [
+   "국립수목원",
+   1
+  ],
+  [
+   "한림원",
+   1
+  ],
+  [
+   "들꽃파크",
+   1
+  ],
+  [
+   "하늘공원",
+   1
+  ],
+  [
+   "남산 산책로",
+   1
+  ],
+  [
+   "한남동",
+   1
+  ],
+  [
+   "익선동",
+   1
+  ],
+  [
+   "국립현대미술관",
+   1
+  ],
+  [
+   "파주 헤이리 예술마을",
+   1
+  ],
+  [
+   "스타필드",
+   1
+  ],
+  [
+   "별마당 도서관 (수원)",
+   1
+  ],
+  [
+   "영종도 정서진",
+   1
+  ],
+  [
+   "파주 출판단지",
+   1
+  ],
+  [
+   "지혜의 숲",
+   1
+  ],
+  [
+   "송도 센트럴파크",
+   1
+  ],
+  [
+   "월리를 찾아라 체험관",
+   1
+  ],
+  [
+   "제이닷트리 크리스마스 팝업",
+   1
+  ],
+  [
+   "주렁주렁 동물원 영등포점",
+   1
+  ],
+  [
+   "주렁주렁 하남점",
+   1
+  ],
+  [
+   "주렁주렁 동탄점",
+   1
+  ],
+  [
+   "여주 루덴시아 테마파크",
+   1
+  ],
+  [
+   "파주 퍼스트가든",
+   1
+  ],
+  [
+   "아쿠아필드 고양",
+   1
+  ],
+  [
+   "네이버 예약",
+   1
+  ],
+  [
+   "홍릉과 유릉",
+   1
+  ],
+  [
+   "남양주 물의정원",
+   1
+  ],
+  [
+   "다산생태공원",
+   1
+  ],
+  [
+   "정약용유적지",
+   1
+  ],
+  [
+   "경복궁",
+   1
+  ],
+  [
+   "정선 스키장",
+   1
+  ],
+  [
+   "경포대 해변",
+   1
+  ],
+  [
+   "엑스포과학공원",
+   1
+  ],
+  [
+   "충주호",
+   1
+  ],
+  [
+   "Yeosu Night Sea",
+   1
+  ],
+  [
+   "담양 죽녹원",
+   1
+  ],
+  [
+   "안동 하회마을",
+   1
+  ],
+  [
+   "통영 케이블카",
+   1
+  ],
+  [
+   "독일마을",
+   1
+  ],
+  [
+   "금능해수욕장",
+   1
+  ],
+  [
+   "속초",
+   1
+  ],
+  [
+   "Gyeongpo Lake",
+   1
+  ],
+  [
+   "속초 해수욕장",
+   1
+  ],
+  [
+   "아바이마을",
+   1
+  ],
+  [
+   "송지호 바다하늘길",
+   1
+  ],
+  [
+   "제주 함덕해수욕장",
+   1
+  ],
+  [
+   "만장굴",
+   1
+  ],
+  [
+   "비양도",
+   1
+  ],
+  [
+   "남부시장 야시장",
+   1
+  ],
+  [
+   "여수 해양공원",
+   1
+  ],
+  [
+   "블루라인파크",
+   1
+  ],
+  [
+   "포천 겨울 축제",
+   1
+  ],
+  [
+   "월정지",
+   1
+  ],
+  [
+   "인제",
+   1
+  ],
+  [
+   "평창",
+   1
+  ],
+  [
+   "인제 자작나무숲",
+   1
+  ],
+  [
+   "대관령",
+   1
+  ],
+  [
+   "정동심곡 바다부채길",
+   1
+  ],
+  [
+   "수원화성",
+   1
+  ],
+  [
+   "수원 행궁동",
+   1
+  ],
+  [
+   "동해 무릉별유천지",
+   1
+  ],
+  [
+   "롯데월드 어드벤처 부산",
+   1
+  ],
+  [
+   "전남",
+   1
+  ],
+  [
+   "관방제림",
+   1
+  ],
+  [
+   "방태산자연휴양림",
+   1
+  ],
+  [
+   "거제도",
+   1
+  ],
+  [
+   "거제 외도 보타니아",
+   1
+  ],
+  [
+   "안동",
+   1
+  ],
+  [
+   "병산서원",
+   1
+  ],
+  [
+   "단양",
+   1
+  ],
+  [
+   "경북 영양군",
+   1
+  ],
+  [
+   "수하계곡",
+   1
+  ],
+  [
+   "무창포",
+   1
+  ],
+  [
+   "한강공원 반포 달빛광장분수",
+   1
+  ],
+  [
+   "서촌",
+   1
+  ],
+  [
+   "송파",
+   1
+  ],
+  [
+   "해방촌",
+   1
+  ],
+  [
+   "경리단길",
+   1
+  ],
+  [
+   "소월길",
+   1
+  ],
+  [
+   "반포한강공원",
+   1
+  ],
+  [
+   "세빛섬",
+   1
+  ],
+  [
+   "IFC몰 여의도",
+   1
+  ],
+  [
+   "Sounds Forest (The Hyundai Seoul)",
+   1
+  ],
+  [
+   "안국동",
+   1
+  ],
+  [
+   "국립현대미술관 서울",
+   1
+  ],
+  [
+   "서울 용산",
+   1
+  ],
+  [
+   "삼각지",
+   1
+  ],
+  [
+   "한남",
+   1
+  ],
+  [
+   "청담동",
+   1
+  ],
+  [
+   "하이커 그라운드",
+   1
+  ],
+  [
+   "다이나믹메이즈 인사동",
+   1
+  ],
+  [
+   "런닝맨 체험관",
+   1
+  ],
+  [
+   "주렁주렁 영등포점",
+   1
+  ],
+  [
+   "낙산공원",
+   1
+  ],
+  [
+   "송리단길",
+   1
+  ],
+  [
+   "북악스카이웨이 팔각정",
+   1
+  ],
+  [
+   "북악스카이웨이",
+   1
+  ],
+  [
+   "Eungbongsan Palgakjeong",
+   1
+  ],
+  [
+   "서순라길",
+   1
+  ],
+  [
+   "청계천",
+   1
+  ],
+  [
+   "청계광장",
+   1
+  ],
+  [
+   "삼일교",
+   1
+  ],
+  [
+   "용산아이파크몰",
+   1
+  ],
+  [
+   "한강 공원",
+   1
+  ],
+  [
+   "경의선 숲길",
+   1
+  ],
+  [
+   "여의도 63빌딩",
+   1
+  ],
+  [
+   "63 스카이피크닉",
+   1
+  ],
+  [
+   "이천 시몬스테라스",
+   1
+  ],
+  [
+   "더그로브테이블",
+   1
+  ],
+  [
+   "주남저수지",
+   1
+  ],
+  [
+   "창원과학체험관",
+   1
+  ],
+  [
+   "창원수목원",
+   1
+  ],
+  [
+   "중랑가족캠핑장",
+   1
+  ],
+  [
+   "항동 철길",
+   1
+  ],
+  [
+   "국립어린이과학관",
+   1
+  ],
+  [
+   "멀티버스플래닛 여수",
+   1
+  ],
+  [
+   "에버랜드",
+   1
+  ],
+  [
+   "안성 팜랜드",
+   1
+  ],
+  [
+   "홍천 알파카월드",
+   1
+  ],
+  [
+   "보령 충청수영성",
+   1
+  ],
+  [
+   "아산 온천권",
+   1
+  ],
+  [
+   "우포늪",
+   1
+  ],
+  [
+   "충북 충주 활옥동굴",
+   1
+  ],
+  [
+   "강원 춘천",
+   1
+  ],
+  [
+   "레고랜드 (춘천)",
+   1
+  ],
+  [
+   "춘천 삼악산 호수케이블카",
+   1
+  ],
+  [
+   "스누피가든",
+   1
+  ],
+  [
+   "충북 단양",
+   1
+  ],
+  [
+   "충청도 제천",
+   1
+  ],
+  [
+   "고수동굴",
+   1
+  ],
+  [
+   "단양 만천하스카이워크",
+   1
+  ],
+  [
+   "제천 청풍호반 케이블카",
+   1
+  ],
+  [
+   "전남 여수",
+   1
+  ],
+  [
+   "아르떼뮤지엄 여수",
+   1
+  ],
+  [
+   "이순신광장",
+   1
+  ],
+  [
+   "국립경주박물관",
+   1
+  ],
+  [
+   "월정교",
+   1
+  ],
+  [
+   "을숙도",
+   1
+  ],
+  [
+   "쏠비치 삼척",
+   1
+  ],
+  [
+   "뿌리공원",
+   1
+  ],
+  [
+   "아산 파라다이스 스파 도고",
+   1
+  ],
+  [
+   "타조마을",
+   1
+  ],
+  [
+   "아쿠아플라넷 일산",
+   1
+  ],
+  [
+   "아침고요가족동물원",
+   1
+  ],
+  [
+   "희가든 가든피크닉",
+   1
+  ],
+  [
+   "수미마을",
+   1
+  ],
+  [
+   "어메이징파크",
+   1
+  ],
+  [
+   "벼꽃피는마을",
+   1
+  ],
+  [
+   "해피애니멀",
+   1
+  ],
+  [
+   "무아마운틴파크",
+   1
+  ],
+  [
+   "수안보온천",
+   1
+  ],
+  [
+   "율암온천",
+   1
+  ],
+  [
+   "청계천 빛 축제",
+   1
+  ],
+  [
+   "간절곶",
+   1
+  ],
+  [
+   "호미곶",
+   1
+  ],
+  [
+   "계룡산",
+   1
+  ],
+  [
+   "청계산",
+   1
+  ],
+  [
+   "무등산",
+   1
+  ],
+  [
+   "축령산",
+   1
+  ],
+  [
+   "광덕산",
+   1
+  ],
+  [
+   "경주 남산",
+   1
+  ],
+  [
+   "광교산",
+   1
+  ],
+  [
+   "도봉산",
+   1
+  ]
+ ]
+}
