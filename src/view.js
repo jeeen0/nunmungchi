@@ -31,12 +31,15 @@ export function outlook(hours, nowTime) {
   return { now, next, press: press[0] ?? null, good, depth: then?.depth ?? now.depth, hi };
 }
 
+// 제목 줄에서 '오후'와 '4시'가 갈라지지 않게 붙인다.
+const tie = (s) => s.replace(/(오전|오후|낮) (?=\d)/g, '$1\u00a0');
+
 export function verdict(o, today) {
   const isNow = o.next && o.next.day === today && o.now.time.slice(0, 10) === today && Number(o.now.time.slice(11, 13)) >= o.next.start;
   const thin = o.depth < 5 ? ` 눈이 ${o.depth}cm쯤으로 얇아 작은 눈사람이 알맞아요.` : '';
   if (isNow) return { head: '지금 뭉쳐져요', sub: `${clock(o.next.end)}까지 굴릴 수 있어요.${thin}` };
-  if (o.next) return { head: `${dayName(o.next.day, today)} ${span(o.next)} 뭉쳐져요`, sub: o.now.state === 'none' ? `눈이 예보대로 더 쌓이면 굴릴 수 있어요.${thin}` : `지금은 ${nowLine(o.now)}${thin}` };
-  if (o.press) return { head: `${dayName(o.press.day, today)} ${clock(o.press.start)}쯤 꾹 누르면 뭉쳐져요`, sub: `이번 주에 저절로 붙을 만큼 녹는 시간은 없어요. 지금은 ${nowLine(o.now)}` };
+  if (o.next) return { head: tie(`${dayName(o.next.day, today)} ${span(o.next)} 뭉쳐져요`), sub: o.now.state === 'none' ? `눈이 예보대로 더 쌓이면 굴릴 수 있어요.${thin}` : `지금은 ${nowLine(o.now)}${thin}` };
+  if (o.press) return { head: tie(`${dayName(o.press.day, today)} ${clock(o.press.start)}쯤 꾹 누르면 뭉쳐져요`), sub: `이번 주에 저절로 붙을 만큼 녹는 시간은 없어요. 지금은 ${nowLine(o.now)}` };
   if (o.now.depth < 2) return { head: '이번 주엔 굴릴 눈이 없어요', sub: o.hi >= 3 ? `눈이 2cm 넘게 쌓여야 굴러가요. ${o.hi}cm까지 쌓인다고 본 예보도 있으니 갈 마음이 있다면 그곳에 물어보세요.` : '눈이 2cm 넘게 쌓여야 굴러가요.' };
   return { head: '이번 주엔 안 뭉쳐져요', sub: nowLine(o.now) };
 }

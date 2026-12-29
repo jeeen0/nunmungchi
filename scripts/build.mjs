@@ -29,7 +29,12 @@ const places = all.filter((p) => G.places[p.slug] && F.places[p.slug]).map((p) =
   return { ...p, rows: F.places[p.slug].hours, hours, o, v: verdict(o, today), rec, score: rec.reduce((s, r) => s + r.mentions4w, 0), hist: H.places[p.slug] };
 });
 if (!places.length) throw new Error('보여 줄 장소가 없습니다. 자료를 먼저 받으세요.');
-const key = (p) => (p.o.next ? `${p.o.depth >= 5 ? 0 : 1}${p.o.next.day}${String(p.o.next.start).padStart(2, '0')}` : p.o.press ? `2${p.o.press.day}` : p.o.now.depth >= 2 ? '3' : '4') + String(1000 - p.score);
+// 5cm 이상 쌓인 곳, 그보다 얕은 곳, 이번 주에 안 뭉쳐지는 곳 순서. 앞의 두 묶음은 뭉쳐지는 시각이 이른 순서.
+const key = (p) => {
+  const w = p.o.next ?? p.o.press;
+  const head = w ? `${p.o.depth >= 5 ? 0 : 1}${w.day}${String(w.start).padStart(2, '0')}${p.o.next ? 0 : 1}` : p.o.now.depth >= 2 ? '3' : '4';
+  return head + String(9999 - p.score).padStart(4, '0');
+};
 const sorted = [...places].sort((a, b) => key(a).localeCompare(key(b)));
 const lead = sorted.find((p) => p.kind === '축제' && p.o.next) ?? sorted[0];
 
@@ -98,7 +103,7 @@ const add = (path, o) => pages.push({ path, html: html({ path, ...o }) });
 add('', { title: '눈뭉치 | AI가 추천한 겨울 여행지, 눈사람은 언제 뭉쳐질까', desc: `아이와 눈사람 만들러 갈 곳을 고를 때, 눈이 손에 붙는 시간을 알려 줘요. 이번 주 AI 추천지 ${places.length}곳을 시간마다 계산했어요.`, og: 'index', data: json(lead, 'index'),
   body: `<p class="for">AI가 추천한 겨울 여행지에서 눈사람이 뭉쳐지는 시간을 알려 줘요.${G.sample || w.뭉침 ? '' : ` 이번 주 AI 답변 ${G.texts ?? G.answers}개 가운데 눈이 뭉치는지 말한 답은 하나도 없었어요.`}</p>${panel(lead, h1(lead))}
 <h2>눈이 넉넉한 곳부터</h2><p hidden><a id="last" href="${BASE}">지난번에 본 곳</a></p>
-<p class="src">이번 주 AI가 추천한 곳 중 자리를 아는 <span id="count">${places.length}곳</span>이에요. 5cm 넘게 쌓인 곳을 앞에, 그 안에서는 먼저 뭉쳐지는 순서로 놓았어요. (${week}) <a href="${qurl(G.questions[0].slug)}">GenRank.com에서 원문 보기</a></p>
+<p class="src">이번 주 AI가 추천한 곳 중 자리를 아는 <span id="count">${places.length}곳</span>이에요. 5cm 이상 쌓인 곳을 앞에, 그 안에서는 먼저 뭉쳐지는 순서로 놓았어요. (${week}) <a href="${qurl(G.questions[0].slug)}">GenRank.com에서 원문 보기</a></p>
 <div class="kinds" id="kinds"><button type="button" value="" aria-pressed="true">전부</button>${[...new Set(all.map((p) => p.kind))].map((k) => `<button type="button" value="${k}" aria-pressed="false">${k}</button>`).join('')}</div>
 <ul class="places" id="places">${sorted.map(item).join('')}</ul>` });
 
@@ -112,7 +117,7 @@ for (const q of G.questions) {
   const list = sorted.filter((p) => p.rec.some((r) => r.q === q.slug));
   if (!list.length) continue;
   add(`q/${q.slug}/`, { title: `“${q.text}” AI 추천지의 눈 상태 | 눈뭉치`, desc: `AI에게 “${q.text}”라고 물어 나온 ${list.length}곳에서 눈사람이 뭉쳐지는 시간을 모았어요.`, og: 'index',
-    body: `<h1>“${esc(q.text)}”라고 물으면 나오는 곳의 눈</h1><p class="sub">${list.length}곳이에요. 5cm 넘게 쌓인 곳을 앞에, 그 안에서는 먼저 뭉쳐지는 순서로 놓았어요.</p><p class="src">${week}. <a href="${qurl(q.slug)}">GenRank.com에서 답변 원문 보기</a></p><ul class="places">${list.map(item).join('')}</ul>` });
+    body: `<h1>“${esc(q.text)}”라고 물으면 나오는 곳의 눈</h1><p class="sub">${list.length}곳이에요. 5cm 이상 쌓인 곳을 앞에, 그 안에서는 먼저 뭉쳐지는 순서로 놓았어요.</p><p class="src">${week}. <a href="${qurl(q.slug)}">GenRank.com에서 답변 원문 보기</a></p><ul class="places">${list.map(item).join('')}</ul>` });
 }
 
 const hist = places.filter((p) => p.hist && p.hist.snowDays >= 5).map((p) => ({ ...p, share: Math.round((p.hist.goodDays / p.hist.snowDays) * 100) }));
