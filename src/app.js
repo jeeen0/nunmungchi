@@ -86,7 +86,7 @@ function start() {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(9000) });
       if (!res.ok) throw new Error(res.status);
-      const h = simulate(fromOpenMeteo(await res.json())).slice(72).map((r) => ({ ...r, depth: Math.round(r.depth), lo: Math.round(r.lo), hi: Math.round(r.hi) }));
+      const h = simulate(fromOpenMeteo(await res.json())).slice(72).map((r) => ({ ...r, depth: Math.floor(r.depth), lo: Math.round(r.lo), hi: Math.round(r.hi) }));
       if (h.length < 24) throw new Error('short');
       hours = h; nowTime = seoulNow();
       $('#live').textContent = `방금 받은 예보로 계산했어요.`;

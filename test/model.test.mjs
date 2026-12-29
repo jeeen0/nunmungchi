@@ -20,7 +20,7 @@ test('눈이 2cm보다 얕으면 굴릴 수 없다', () => assert.equal(classify
 test('0도 언저리에 내리는 함박눈은 바로 뭉쳐진다', () => assert.equal(at(simulate(day(() => ({ t: 0.6, rh: 95, sun: 0, cloud: 100, snow: 1 }))), 6), 'good'));
 test('시간대는 낮만, 날짜마다 끊어 센다', () => {
   const r = Array.from({ length: 48 }, (_, i) => ({ time: `2027-01-0${1 + Math.floor(i / 24)}T${String(i % 24).padStart(2, '0')}:00`, state: 'good' }));
-  assert.deepEqual(windows(r), [{ day: '2027-01-01', start: 8, end: 18 }, { day: '2027-01-02', start: 8, end: 18 }]);
+  assert.deepEqual(windows(r), [{ day: '2027-01-01', start: 8, end: 17 }, { day: '2027-01-02', start: 8, end: 17 }]);
 });
 test('눈사람 무게와 눈 넓이', () => {
   const s = snowman(100, 10);

@@ -81,19 +81,19 @@ export function simulate(hours) {
     const ts = pct > 0.05 ? 0 : surfaceTemp(h, albedo);
     const icy = pct < 0.2 && peak > 3;
     const s = { time: h.time, t: h.t, depth: h.depth, water: Math.round(pct * 10) / 10, ts: Math.round(ts * 10) / 10, icy };
-    return { ...s, lo: h.lo ?? h.depth, hi: h.hi ?? h.depth, state: classify({ ...s, depth: Math.round(h.depth) }) };
+    return { ...s, lo: h.lo ?? h.depth, hi: h.hi ?? h.depth, state: classify(s) };
   });
 }
 
 const hourOf = (time) => Number(time.slice(11, 13));
 
-// 낮(8~18시)에 이어서 뭉쳐지는 시간대를 찾는다.
+// 해가 떠 있는 낮(8~17시)에 이어서 뭉쳐지는 시간대를 찾는다.
 export function windows(result, { from = '', states = ['good'], min = 1 } = {}) {
   const out = [];
   let cur = null;
   for (const r of result) {
     const h = hourOf(r.time);
-    const ok = r.time >= from && h >= 8 && h <= 17 && states.includes(r.state);
+    const ok = r.time >= from && h >= 8 && h <= 16 && states.includes(r.state);
     if (ok && cur && cur.day === r.time.slice(0, 10)) cur.end = h + 1;
     else if (ok) { cur = { day: r.time.slice(0, 10), start: h, end: h + 1 }; out.push(cur); }
     else cur = null;

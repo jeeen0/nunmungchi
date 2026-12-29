@@ -1,7 +1,7 @@
 // 빌드와 브라우저가 함께 쓰는 화면 조각
 import { STATES, windows, snowman } from './model.js';
 
-export const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+export const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const clock = (h) => (h < 12 ? `오전 ${h}시` : h === 12 ? '낮 12시' : `오후 ${h - 12}시`);

@@ -32,7 +32,7 @@ button,.btn{font:inherit;color:inherit;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .acts .btn{flex:1 1 auto}
 .strip{margin:14px -8px 0}
-.row{display:grid;grid-template-columns:62px repeat(10,1fr);align-items:center;border-top:1px solid var(--deep)}
+.row{display:grid;grid-template-columns:62px repeat(9,1fr);align-items:center;border-top:1px solid var(--deep)}
 .row.head{border:0;font-size:13px;color:var(--mute);text-align:center}
 .d{font-size:15px;padding-left:8px;white-space:nowrap}
 .c{background:none;border:0;padding:0;height:46px;display:grid;place-items:center;color:var(--ink);border-radius:4px}

@@ -9,7 +9,7 @@ url.search = new URLSearchParams({ latitude: places.map((p) => p.lat).join(','),
 const list = await getJson(url);
 const out = {};
 list.forEach((j, i) => {
-  out[places[i].slug] = { elevation: j.elevation, hours: simulate(fromOpenMeteo(j)).slice(72).map((r) => [r.state, r.t, r.water, Math.round(r.depth), r.ts, Math.round(r.lo), Math.round(r.hi)]) };
+  out[places[i].slug] = { elevation: j.elevation, hours: simulate(fromOpenMeteo(j)).slice(72).map((r) => [r.state, r.t, r.water, Math.floor(r.depth), r.ts, Math.round(r.lo), Math.round(r.hi)]) };
 });
 const start = list[0].hourly.time[72];
 await write('data/forecast.json', { fetchedAt: new Date().toISOString(), start, places: out });
