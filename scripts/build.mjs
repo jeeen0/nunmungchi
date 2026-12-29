@@ -51,7 +51,7 @@ const scene = (state) => `<div class="scene"><p class="say" id="say" aria-live="
 
 const recLine = (p) => p.rec.map((r) => {
   const names = r.models.map((m) => G.models[m]).filter(Boolean);
-  return `<p>“${esc(qtext[r.q])}”라고 물었을 때 ${names.length ? `이번 주엔 ${names.map(esc).join(', ')}, 이렇게 ${names.length}곳이 추천했어요.` : '지난 4주 안에 추천된 적이 있어요.'} <a href="${qurl(r.q)}">GenRank.com에서 답변 원문 보기</a> <span class="src">(${week})</span></p>`;
+  return `<p>“${esc(qtext[r.q])}”라고 물었을 때 ${names.length ? `이번 주엔 AI ${names.length}개(${names.map(esc).join(', ')})가 추천했어요.` : '지난 4주 안에 추천된 적이 있어요.'} <a href="${qurl(r.q)}">GenRank.com에서 답변 원문 보기</a> <span class="src">(${week})</span></p>`;
 }).join('');
 const histLine = (p) => p.hist ? `<p>지난 열 겨울 동안 한 해 평균 ${p.hist.snowDays}일은 낮에 눈이 쌓여 있었고, 그중 뭉쳐지는 날은 ${p.hist.goodDays}일이었어요.</p>` : '';
 

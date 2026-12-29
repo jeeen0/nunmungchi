@@ -81,7 +81,7 @@ export function simulate(hours) {
     const ts = pct > 0.05 ? 0 : surfaceTemp(h, albedo);
     const icy = pct < 0.2 && peak > 3;
     const s = { time: h.time, t: h.t, depth: h.depth, water: Math.round(pct * 10) / 10, ts: Math.round(ts * 10) / 10, icy };
-    return { ...s, lo: h.lo ?? h.depth, hi: h.hi ?? h.depth, state: classify(s) };
+    return { ...s, lo: h.lo ?? h.depth, hi: h.hi ?? h.depth, state: classify({ ...s, depth: Math.round(h.depth) }) };
   });
 }
 
