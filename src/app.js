@@ -173,7 +173,7 @@ function setupRoll(cur) {
     g.append(make('circle', { cx: 300, cy: 152, r: HEAD, fill: '#fff', stroke: '#16273a', 'stroke-width': 2.5 }),
       make('circle', { cx: 288, cy: 146, r: 3.4, fill: '#16273a' }), make('circle', { cx: 308, cy: 146, r: 3.4, fill: '#16273a' }),
       make('path', { d: 'M297 153l-24 7 24 3z', fill: '#d9772b' }), make('path', { d: 'M288 168q9 6 20-1', fill: 'none', stroke: '#16273a', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
-      make('path', { d: 'M272 180q28 14 57 0l3 11q-31 15-63 0z M318 188l13 34 12-5-13-34z', fill: '#bd3329' }));
+      make('path', { d: 'M318 188l13 34 12-5-13-34z', fill: '#bd3329' }), make('path', { d: 'M272 180q28 14 57 0l3 11q-31 15-63 0z', fill: '#bd3329' }));
     done.append(g);
     say.textContent = '눈사람 완성. 이 시간에 만나자고 보내 보세요'; btn.textContent = '다시 굴리기';
   }
